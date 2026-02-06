@@ -1,0 +1,272 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Heart Disease Detection System - Medical Design System
+   Color palette: Professional healthcare with red/blue medical tones
+   All colors in HSL format
+*/
+
+@layer base {
+  :root {
+    /* Core medical color palette */
+    --background: 210 40% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Primary: Medical Blue */
+    --primary: 210 75% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Soft medical gray-blue */
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 215 25% 25%;
+
+    /* Muted surfaces */
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 15% 50%;
+
+    /* Accent: Teal/Cyan for medical highlights */
+    --accent: 185 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive / High Risk: Medical red */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success / Low Risk: Medical green */
+    --success: 145 65% 40%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning: Amber for moderate risk */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 210 25% 88%;
+    --input: 210 25% 92%;
+    --ring: 210 75% 45%;
+
+    --radius: 0.75rem;
+
+    /* Medical-specific tokens */
+    --medical-red: 0 70% 50%;
+    --medical-blue: 210 75% 45%;
+    --medical-light-blue: 200 80% 92%;
+    --medical-gradient: linear-gradient(135deg, hsl(210 75% 45%) 0%, hsl(185 60% 45%) 100%);
+    --hero-gradient: linear-gradient(135deg, hsl(210 40% 98%) 0%, hsl(200 80% 95%) 50%, hsl(210 40% 98%) 100%);
+    --card-shadow: 0 4px 20px -4px hsl(210 75% 45% / 0.15);
+    --card-hover-shadow: 0 8px 30px -4px hsl(210 75% 45% / 0.25);
+
+    /* Sidebar tokens */
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 215 25% 25%;
+    --sidebar-primary: 210 75% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 80% 95%;
+    --sidebar-accent-foreground: 215 25% 25%;
+    --sidebar-border: 210 25% 88%;
+    --sidebar-ring: 210 75% 45%;
+  }
+
+  .dark {
+    --background: 215 30% 10%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 28% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 28% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 200 80% 55%;
+    --primary-foreground: 215 30% 10%;
+
+    --secondary: 215 25% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 25% 18%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 185 60% 50%;
+    --accent-foreground: 215 30% 10%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 60% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 215 25% 22%;
+    --input: 215 25% 22%;
+    --ring: 200 80% 55%;
+
+    --medical-red: 0 70% 55%;
+    --medical-blue: 200 80% 55%;
+    --medical-light-blue: 200 60% 20%;
+    --medical-gradient: linear-gradient(135deg, hsl(200 80% 55%) 0%, hsl(185 60% 50%) 100%);
+    --hero-gradient: linear-gradient(135deg, hsl(215 30% 10%) 0%, hsl(215 28% 14%) 50%, hsl(215 30% 10%) 100%);
+    --card-shadow: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+    --card-hover-shadow: 0 8px 30px -4px hsl(0 0% 0% / 0.4);
+
+    --sidebar-background: 215 30% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 200 80% 55%;
+    --sidebar-primary-foreground: 215 30% 10%;
+    --sidebar-accent: 215 25% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 215 25% 22%;
+    --sidebar-ring: 200 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Medical Card Styles */
+  .medical-card {
+    @apply bg-card rounded-xl border border-border;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .medical-card:hover {
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-2px);
+  }
+
+  /* Gradient backgrounds */
+  .bg-hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .bg-medical-gradient {
+    background: var(--medical-gradient);
+  }
+
+  /* Pulse animation for heartbeat effect */
+  .heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.1); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+  }
+
+  /* Risk level badges */
+  .risk-high {
+    @apply bg-destructive text-destructive-foreground;
+  }
+
+  .risk-low {
+    background: hsl(var(--success));
+    color: hsl(var(--success-foreground));
+  }
+
+  .risk-moderate {
+    background: hsl(var(--warning));
+    color: hsl(var(--warning-foreground));
+  }
+
+  /* Form field styling */
+  .medical-input {
+    @apply w-full px-4 py-3 rounded-lg border border-input bg-background;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent;
+    @apply transition-all duration-200;
+  }
+
+  .medical-input:hover {
+    @apply border-primary/50;
+  }
+
+  .medical-label {
+    @apply block text-sm font-medium text-foreground mb-2;
+  }
+
+  /* ECG line animation */
+  .ecg-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: ecg-draw 3s linear infinite;
+  }
+
+  @keyframes ecg-draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Confidence meter */
+  .confidence-bar {
+    @apply h-3 rounded-full overflow-hidden bg-secondary;
+  }
+
+  .confidence-fill {
+    @apply h-full rounded-full transition-all duration-1000 ease-out;
+    background: var(--medical-gradient);
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--background)) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
