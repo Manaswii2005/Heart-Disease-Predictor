@@ -7,7 +7,7 @@ A comprehensive heart disease detection web application using machine learning (
 
 ## 🚀 Quick Start
 
-### Frontend (Lovable - Live Now)
+### Frontend (Live Now)
 The React frontend is running with mock predictions. Test it immediately:
 1. Fill the clinical form with patient data
 2. Upload ECG/X-ray images for analysis
